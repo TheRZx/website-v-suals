@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portofolio Desainer Visual</title>
 <meta name="description" content="Portofolio desainer visual: skin Minecraft, thumbnail YouTube, feed Instagram, motion design, dan identitas visual.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><path fill=%22%234c8df6%22 d=%22M50 0C54 30 70 46 100 50 70 54 54 70 50 100 46 70 30 54 0 50 30 46 46 30 50 0Z%22/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23121833'/><svg x='10' y='31' width='80' height='35' viewBox='10 250 1060 460' fill='none' stroke='white'><path d='M32.283 484.973 C32.283 484.973 495.026 68.967 1020.571 484.973' stroke-width='47'/><ellipse cx='552.968' cy='454.766' rx='150.374' ry='147.992' fill='white' stroke-width='24'/><path d='M1047.717 454.766 C1047.717 454.766 593.093 932.132 58.219 475.405' stroke-width='24'/></svg></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -64,7 +64,9 @@ a{color:inherit;text-decoration:none}
 /* Nav */
 header{position:sticky;top:12px;z-index:20;padding-top:12px}
 .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 26px;border-radius:22px}
-.logo{font-family:var(--head);font-weight:700;font-size:1.1rem}
+.logo{display:inline-flex;align-items:center;gap:12px;font-family:var(--head);font-weight:700;font-size:1.1rem}
+.logo .mark{width:58px;height:25px;flex:none}
+.mark{display:inline-block;vertical-align:middle;color:var(--ink)}
 .links{display:flex;gap:28px;font-weight:500;font-size:.95rem}
 .links a{color:var(--muted);transition:color .2s}
 .links a:hover{color:var(--ink)}
@@ -131,6 +133,7 @@ h2{font-family:var(--head);font-weight:700;font-size:clamp(2rem,4vw,3rem);letter
 .rows a span{font-weight:400;color:var(--muted)}
 .rows a:hover{background:rgba(255,255,255,.08);padding-inline:22px}
 footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem}
+footer .mark{width:46px;height:20px;margin-right:12px;color:var(--muted)}
 
 /* ===== Motion ===== */
 @property --ang{syntax:"<angle>";inherits:false;initial-value:200deg}
@@ -171,6 +174,13 @@ h1 b{display:block;font-weight:inherit;white-space:nowrap}
   .ch,.lead,.index,.track,.glass::after,.sub,.cta,.avail,.chip,.pulse{animation:none}
 }
 
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.social .btn{align-items:center;gap:10px;padding:12px 20px}
+.btn svg{width:18px;height:18px;flex:none}
+.fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--green),#1fa65f);color:var(--deep);box-shadow:0 14px 34px -10px rgba(52,208,122,.8),inset 0 1px 1px rgba(255,255,255,.5);transition:transform .2s}
+.fab:hover{transform:translateY(-3px) scale(1.06)}
+.fab svg{width:28px;height:28px}
+
 /* ===== Hero ===== */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:center;min-height:min(80vh,700px);padding-top:clamp(28px,5vw,56px)}
 .sub{margin:26px 0 30px;font-size:1.15rem;color:var(--muted);max-width:40ch}
@@ -185,6 +195,7 @@ h1 b{display:block;font-weight:inherit;white-space:nowrap}
 .face{position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 0 44px rgba(255,255,255,.22);
   background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px),var(--g);background-size:12.5% 12.5%,12.5% 12.5%,auto}
 .face::before{content:"";position:absolute;inset:16%;border-radius:4px;background:linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,0) 60%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.face::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='10 250 1060 460' fill='none' stroke='white'><path d='M32.283 484.973 C32.283 484.973 495.026 68.967 1020.571 484.973' stroke-width='47'/><ellipse cx='552.968' cy='454.766' rx='150.374' ry='147.992' fill='white' stroke-width='24'/><path d='M1047.717 454.766 C1047.717 454.766 593.093 932.132 58.219 475.405' stroke-width='24'/></svg>") center/66% no-repeat;filter:drop-shadow(0 2px 10px rgba(11,16,38,.35))}
 .f1{--g:linear-gradient(135deg,rgba(52,208,122,.7),rgba(76,141,246,.6));transform:translateZ(calc(var(--s)/2))}
 .f2{--g:linear-gradient(135deg,rgba(76,141,246,.7),rgba(240,88,75,.55));transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
 .f3{--g:linear-gradient(135deg,rgba(240,88,75,.65),rgba(76,141,246,.55));transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
@@ -218,6 +229,7 @@ h1 b{display:block;font-weight:inherit;white-space:nowrap}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="vlogo" viewBox="10 250 1060 460"><path d="M32.283 484.973 C32.283 484.973 495.026 68.967 1020.571 484.973" fill="none" stroke="currentColor" stroke-width="47" stroke-miterlimit="10"/><ellipse cx="552.968" cy="454.766" rx="150.374" ry="147.992" fill="currentColor" stroke="currentColor" stroke-width="24" stroke-miterlimit="10"/><path d="M1047.717 454.766 C1047.717 454.766 593.093 932.132 58.219 475.405" fill="none" stroke="currentColor" stroke-width="24" stroke-miterlimit="10"/></symbol></svg>
 <div class="field" aria-hidden="true">
   <div class="s1"></div><div class="s2"></div><div class="s3"></div><div class="s5"></div>
   <svg class="s4" viewBox="0 0 100 100"><defs><linearGradient id="sp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#34d07a"/><stop offset=".5" stop-color="#4c8df6"/><stop offset="1" stop-color="#f0584b"/></linearGradient></defs><path fill="url(#sp)" d="M50 0C54 30 70 46 100 50 70 54 54 70 50 100 46 70 30 54 0 50 30 46 46 30 50 0Z"/></svg>
@@ -228,7 +240,7 @@ h1 b{display:block;font-weight:inherit;white-space:nowrap}
 <header>
   <div class="wrap">
     <nav class="glass bar" aria-label="Navigasi utama">
-      <a class="logo" href="#top" data-name></a>
+      <a class="logo" href="#top" aria-label="V-SUALS, ke atas"><svg class="mark" aria-hidden="true"><use href="#vlogo"/></svg><span data-name></span></a>
       <div class="links"><a href="#karya">Portofolio</a><a href="#tentang">Tentang</a><a href="#kontak">Kontak</a></div>
     </nav>
   </div>
@@ -242,7 +254,7 @@ h1 b{display:block;font-weight:inherit;white-space:nowrap}
           <h1></h1>
           <div class="lens" aria-hidden="true"></div>
         </div>
-        <p class="sub">Saya merancang skin Minecraft, thumbnail YouTube, feed Instagram, dan motion design yang memperkuat identitas konten dan brand Anda.</p>
+        <p class="sub">Biarkan kami mengurus bagian visual dari proyek Anda, mulai dari skin Minecraft, thumbnail YouTube, dan feed Instagram hingga motion design, agar identitas konten dan brand Anda tampil konsisten dan berkesan.</p>
         <div class="cta"><a class="btn main" href="#karya">Lihat portofolio</a><a class="btn alt" href="#kontak">Diskusikan proyek</a></div>
         <p class="avail"><i class="pulse"></i>Menerima proyek baru</p>
       </div>
@@ -270,23 +282,25 @@ h1 b{display:block;font-weight:inherit;white-space:nowrap}
       <div class="glass about">
         <div>
           <h2>Tentang</h2>
-          <p>Saya <span data-name></span>, desainer visual yang berbasis di Indonesia. Saya merancang karya yang rapi, konsisten, dan mudah diingat, mulai dari karakter pixel hingga animasi yang halus. Ganti paragraf ini dengan profil singkat Anda.</p>
-          <div class="tools"><span>Photoshop</span><span>Illustrator</span><span>After Effects</span><span>Figma</span><span>Blockbench</span></div>
+          <p>Kami adalah <span data-name></span>, studio desain visual dari Indonesia yang percaya bahwa kesan pertama menentukan segalanya. Setiap karya kami rancang dengan ketelitian dan perhatian pada detail, mulai dari karakter pixel hingga animasi yang halus, agar pesan Anda tersampaikan dengan jelas dan melekat di ingatan audiens. Dengan komunikasi yang terbuka, proses yang transparan, dan hasil yang konsisten, Anda bisa tenang menyerahkan urusan visual kepada kami.</p>
+          <div class="tools"><span>Photoshop</span><span>Alight Motion</span><span>Illustrator</span><span>Figma</span><span>Blockbench</span><span>Mine-imator</span></div>
         </div>
         <div id="kontak">
           <h2>Kontak</h2>
           <div class="rows" id="rows"></div>
+          <div class="social" id="social"></div>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap">© <span id="yr"></span> <span data-name></span>. Seluruh karya dilindungi hak cipta.</div></footer>
+<footer><div class="wrap"><svg class="mark" aria-hidden="true"><use href="#vlogo"/></svg>© <span id="yr"></span> <span data-name></span>. Seluruh karya dilindungi hak cipta.</div></footer>
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Chat via WhatsApp"></a>
 
 <script>
 /* ====== EDIT BAGIAN INI ====== */
-const me = {name:"Nama Kamu", wa:"6281234567890", ig:"usernamekamu", yt:"usernamekamu", email:"halo@emailkamu.com"};
+const me = {name:"V-SUALS", wa:"6282143373282", ig:"vsuals.studio", yt:"zoraa", email:"vsualsstudioofc@gmail.com"};
 
 /* Tiap karya: ["Judul", "path/gambar.jpg"]. Kosongkan path untuk placeholder gradient. */
 const work = [
@@ -316,7 +330,22 @@ document.getElementById("rows").innerHTML = [
   ["Instagram","@"+me.ig,"https://instagram.com/"+me.ig],
   ["YouTube","@"+me.yt,"https://youtube.com/@"+me.yt],
   ["Email",me.email,"mailto:"+me.email]
-].map(([a,b,h]) => `<a href="${h}">${a}<span>${b}</span></a>`).join("");
+].map(([a,b,h]) => `<a href="${h}"${h.startsWith("mailto") ? "" : ' target="_blank" rel="noopener"'}>${a}<span>${b}</span></a>`).join("");
+
+/* Tombol kontak langsung */
+const ico = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I = {
+  wa: ico('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>'),
+  ig: ico('<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>'),
+  yt: ico('<path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><path d="M9.75 15.02 15.5 11.75 9.75 8.48z"/>'),
+  mail: ico('<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/>')
+};
+const waLink = "https://wa.me/" + me.wa + "?text=" + encodeURIComponent("Halo " + me.name + ", saya tertarik untuk berdiskusi tentang proyek desain.");
+document.getElementById("social").innerHTML = [
+  ["main", I.wa, "Chat WhatsApp", waLink],
+  ["alt", I.ig, "Instagram", "https://instagram.com/" + me.ig]
+].map(([c, i, t, h]) => `<a class="btn ${c}" href="${h}"${h.startsWith("mailto") ? "" : ' target="_blank" rel="noopener"'}>${i}${t}</a>`).join("");
+const fab = document.getElementById("fab"); fab.href = waLink; fab.innerHTML = I.wa;
 
 /* Kilau kaca, tilt kartu, tombol magnetis, parallax latar, reveal saat scroll */
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
