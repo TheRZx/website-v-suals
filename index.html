@@ -106,22 +106,24 @@ h2{font-family:var(--head);font-weight:700;font-size:clamp(2rem,4vw,3rem);letter
 .info p{color:var(--muted);font-size:.96rem}
 .gal{display:grid;gap:16px}
 .g-skin{grid-template-columns:repeat(4,1fr)}
-.g-thumbnail{grid-template-columns:repeat(3,1fr)}
-.g-feed{grid-template-columns:repeat(4,1fr)}
+.g-thumbnail{grid-template-columns:repeat(2,1fr)}
+.g-feed{grid-template-columns:repeat(3,1fr)}
 .g-motion{grid-template-columns:repeat(2,1fr)}
-.g-lainnya{grid-template-columns:repeat(3,1fr)}
+.g-lainnya{grid-template-columns:repeat(2,1fr)}
 .tile{padding:8px;border-radius:22px;margin:0}
 .art{position:relative;border-radius:14px;overflow:hidden;background:var(--g)}
 .g-skin .art{aspect-ratio:1;background-image:linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px),var(--g);background-size:25% 25%,25% 25%,auto}
 .g-thumbnail .art,.g-motion .art{aspect-ratio:16/9}
 .g-feed .art{aspect-ratio:4/5}
-.g-lainnya .art{aspect-ratio:3/2}
-.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.g-lainnya .art{aspect-ratio:16/9}
+.art img,.art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.art.fit::before{content:"";position:absolute;inset:-24px;background:var(--bg) center/cover;filter:blur(20px) brightness(.65) saturate(1.2)}
+.art.fit img{object-fit:contain;z-index:1}
 .tile:nth-child(3n+1){--g:linear-gradient(135deg,#34d07a,#4c8df6)}
 .tile:nth-child(3n+2){--g:linear-gradient(135deg,#4c8df6,#f0584b)}
 .tile:nth-child(3n){--g:linear-gradient(135deg,#f0584b,#4c8df6 65%,#34d07a)}
-.g-motion .art:not(:has(img))::after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(255,255,255,.35) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M9 7v10l8-5z'/></svg>") center/58% no-repeat;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
-.cap{position:absolute;left:8px;bottom:8px;padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:600;background:rgba(11,16,38,.55);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.g-motion .art:not(:has(img,video))::after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(255,255,255,.35) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M9 7v10l8-5z'/></svg>") center/58% no-repeat;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
+.cap{z-index:2;position:absolute;left:8px;bottom:8px;padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:600;background:rgba(11,16,38,.55);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
 
 /* About + contact */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:48px}
@@ -167,8 +169,8 @@ h1 b{display:block;font-weight:inherit;white-space:nowrap}
 .rv.in{opacity:1;translate:0 0}
 .tile{transition:opacity .8s ease var(--d,0ms),translate .8s cubic-bezier(.2,.8,.2,1) var(--d,0ms),transform .25s ease-out}
 .btn{transition:transform .2s,translate .25s ease-out}
-.art img{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.tile:hover .art img{transform:scale(1.07)}
+.art img,.art video{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .art img,.tile:hover .art video{transform:scale(1.07)}
 @media (prefers-reduced-motion:reduce){
   .rv{opacity:1;translate:none;transition:none}
   .ch,.lead,.index,.track,.glass::after,.sub,.cta,.avail,.chip,.pulse{animation:none}
@@ -180,6 +182,23 @@ h1 b{display:block;font-weight:inherit;white-space:nowrap}
 .fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--green),#1fa65f);color:var(--deep);box-shadow:0 14px 34px -10px rgba(52,208,122,.8),inset 0 1px 1px rgba(255,255,255,.5);transition:transform .2s}
 .fab:hover{transform:translateY(-3px) scale(1.06)}
 .fab svg{width:28px;height:28px}
+
+/* ===== Testimoni ===== */
+#testi{margin-top:36px}
+.tempty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:60px 28px}
+.tempty::after{animation:rim 14s linear infinite}
+.tico{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;margin-bottom:22px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.tico .star{width:28px;height:28px}
+.tempty h3{font-family:var(--head);font-weight:700;font-size:clamp(1.5rem,2.8vw,2rem);letter-spacing:-.02em;line-height:1.15}
+.tempty p{color:var(--muted);font-size:1.05rem;margin:8px 0 28px;max-width:36ch}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tcard{margin:0;padding:28px;display:flex;flex-direction:column;gap:18px;border-radius:26px}
+.stars{display:flex;gap:6px}
+.tcard blockquote{flex:1;font-size:1.02rem;line-height:1.65}
+.tcard figcaption{display:flex;align-items:center;gap:12px}
+.tcard .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:var(--head);font-weight:700;color:var(--deep);background:var(--grad)}
+.tcard b{display:block;font-weight:600;line-height:1.3}
+.tcard small{display:block;color:var(--muted);font-size:.85rem}
 
 /* ===== Hero ===== */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:center;min-height:min(80vh,700px);padding-top:clamp(28px,5vw,56px)}
@@ -226,6 +245,21 @@ h1 b{display:block;font-weight:inherit;white-space:nowrap}
   .chip{font-size:.8rem;padding:8px 14px}
   .scene{height:340px}
 }
+@media (max-width:900px){
+  .tgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .g-lainnya{grid-template-columns:1fr}
+  .tgrid{grid-template-columns:1fr}
+  .tempty{padding:44px 22px}
+  .bar{padding:10px 16px;flex-wrap:wrap;row-gap:4px}
+  .links{gap:12px;font-size:.84rem}
+  .logo{font-size:1rem}
+  .logo .mark{width:46px}
+}
+@media (max-width:470px){
+  .logo span{display:none}
+}
 </style>
 </head>
 <body>
@@ -241,7 +275,7 @@ h1 b{display:block;font-weight:inherit;white-space:nowrap}
   <div class="wrap">
     <nav class="glass bar" aria-label="Navigasi utama">
       <a class="logo" href="#top" aria-label="V-SUALS, ke atas"><svg class="mark" aria-hidden="true"><use href="#vlogo"/></svg><span data-name></span></a>
-      <div class="links"><a href="#karya">Portofolio</a><a href="#tentang">Tentang</a><a href="#kontak">Kontak</a></div>
+      <div class="links"><a href="#karya">Portofolio</a><a href="#testimoni">Testimoni</a><a href="#tentang">Tentang</a><a href="#kontak">Kontak</a></div>
     </nav>
   </div>
 </header>
@@ -277,6 +311,13 @@ h1 b{display:block;font-weight:inherit;white-space:nowrap}
     </div>
   </section>
 
+  <section id="testimoni">
+    <div class="wrap">
+      <h2>Testimoni</h2>
+      <div id="testi"></div>
+    </div>
+  </section>
+
   <section id="tentang">
     <div class="wrap">
       <div class="glass about">
@@ -307,22 +348,31 @@ const work = [
   {id:"skin", title:"Skin Minecraft", desc:"Skin karakter kustom untuk Minecraft Java dan Bedrock Edition.",
    items:[["Ninja Neon",""],["Knight Emas",""],["Penyihir Es",""],["Robot Retro",""]]},
   {id:"thumbnail", title:"Thumbnail YouTube", desc:"Komposisi dan tipografi yang jelas, mudah dibaca, dan menarik untuk diklik.",
-   items:[["Survival 100 Hari",""],["Vlog Liburan",""],["Review Gadget",""]]},
+   items:[["MLBB: Party Orang Gila","assets/thumbnail-1.jpg"],["Minecraft: Ini Apaan?!","assets/thumbnail-2.jpg"],["Minecraft: Ayah, Ini Arahnya Kemana","assets/thumbnail-3.jpg"],["Minecraft Add-On: Bau Banget","assets/thumbnail-4.jpg"]]},
   {id:"feed", title:"Feed Instagram", desc:"Desain postingan, carousel, dan story dengan tampilan feed yang konsisten.",
-   items:[["Brand Kopi",""],["Toko Fashion",""],["Event Kampus",""],["Promo Ramadan",""]]},
-  {id:"motion", title:"Motion Design", desc:"Intro channel, logo reveal, dan animasi singkat untuk konten dan iklan.",
-   items:[["Logo Reveal",""],["Intro Channel Gaming",""]]},
-  {id:"lainnya", title:"Desain lainnya", desc:"Logo, banner, poster, dan overlay siaran langsung.",
-   items:[["Poster Event Musik",""],["Logo Kedai",""],["Overlay Stream",""]]}
+   items:[["Poster Hari Santri","assets/feed-1.jpg"],["Jumawa x Waffleku","assets/feed-2.jpg"],["Dimsum: Order Sekarang","assets/feed-3.jpg"],["Story Promo 17-an Dimsum","assets/feed-4.jpg","fit"],["Poster Hari Kemerdekaan RI","assets/feed-5.jpg","fit"]]},
+  {id:"motion", title:"Motion Design", desc:"Logo reveal, animasi UI, dan video edit singkat untuk konten dan iklan.",
+   items:[["Video Edit: Our First Date","assets/motion-1.mp4"],["Edit Karakter Gaya Halftone","assets/motion-2.mp4"],["Logo Reveal: F1","assets/motion-3.mp4"],["Animasi Logo YouTube","assets/motion-4.mp4"],["UI Motion: Halo, Livy","assets/motion-5.mp4"],["Kinetic Text: Let's","assets/motion-6.mp4"]]},
+  {id:"lainnya", title:"Desain lainnya", desc:"Banner dan overlay siaran langsung untuk konten dan acara.",
+   items:[["Banner 1 Muharram 1448 H","assets/lainnya-1.jpg"],["Overlay Stream: Zoraa Is Live","assets/lainnya-2.mp4"]]}
 ];
+
+/* Testimoni: tambahkan di dalam [ ] dengan format di bawah, pisahkan dengan koma.
+   rating 1 sampai 5 (kosongkan = 5), role boleh dikosongkan. Biarkan [] kalau belum ada.
+   Contoh:
+   {name:"Budi", role:"Skin Minecraft", text:"Hasilnya rapi dan cepat jadi.", rating:5}, */
+const testimonials = [];
 
 document.querySelectorAll("[data-name]").forEach(e => e.textContent = me.name);
 document.getElementById("yr").textContent = new Date().getFullYear();
+const media = (src, t) => /\.(mp4|webm)$/i.test(src)
+  ? `<video src="${src}" poster="${src.replace(/\.\w+$/, ".jpg")}" muted loop playsinline preload="metadata" aria-label="${t}"></video>`
+  : `<img src="${src}" alt="${t}" loading="lazy">`;
 document.getElementById("blocks").innerHTML = work.map(w => `
   <div class="block" id="${w.id}">
     <div class="info"><h3>${w.title}</h3><p>${w.desc}</p></div>
-    <div class="gal g-${w.id}">${w.items.map(([t,img]) => `
-      <figure class="glass tile"><div class="art">${img ? `<img src="${img}" alt="${t}" loading="lazy">` : ""}<figcaption class="cap">${t}</figcaption></div></figure>`).join("")}
+    <div class="gal g-${w.id}">${w.items.map(([t,img,fit]) => `
+      <figure class="glass tile"><div class="art${fit ? " fit" : ""}"${fit && img ? ` style="--bg:url('${img}')"` : ""}>${img ? media(img, t) : ""}<figcaption class="cap">${t}</figcaption></div></figure>`).join("")}
     </div>
   </div>`).join("");
 document.getElementById("rows").innerHTML = [
@@ -346,6 +396,26 @@ document.getElementById("social").innerHTML = [
   ["alt", I.ig, "Instagram", "https://instagram.com/" + me.ig]
 ].map(([c, i, t, h]) => `<a class="btn ${c}" href="${h}"${h.startsWith("mailto") ? "" : ' target="_blank" rel="noopener"'}>${i}${t}</a>`).join("");
 const fab = document.getElementById("fab"); fab.href = waLink; fab.innerHTML = I.wa;
+
+/* Render testimoni */
+const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("testi").innerHTML = testimonials.length
+  ? `<div class="tgrid">${testimonials.map(t => {
+      const r = t.rating == null ? 5 : Math.max(0, Math.min(5, Math.round(+t.rating) || 0));
+      const nm = String(t.name || "Anonim").trim() || "Anonim";
+      return `<figure class="glass tcard">
+        ${r ? `<div class="stars" role="img" aria-label="Rating ${r} dari 5">${'<i class="star"></i>'.repeat(r)}</div>` : ""}
+        <blockquote>${esc(t.text)}</blockquote>
+        <figcaption><span class="av" aria-hidden="true">${esc([...nm][0].toUpperCase())}</span><span><b>${esc(nm)}</b>${t.role ? `<small>${esc(t.role)}</small>` : ""}</span></figcaption>
+      </figure>`;
+    }).join("")}</div>`
+  : `<div class="glass tempty">
+      <div class="tico" aria-hidden="true"><i class="star"></i></div>
+      <h3>Belum ada yang order.</h3>
+      <p>Jadilah yang pertama kalinya!</p>
+      <a class="btn main" href="${waLink}" target="_blank" rel="noopener">Order sekarang</a>
+    </div>`;
+document.querySelectorAll(".tcard").forEach((t, i) => t.style.setProperty("--d", i * 90 + "ms"));
 
 /* Kilau kaca, tilt kartu, tombol magnetis, parallax latar, reveal saat scroll */
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -375,9 +445,14 @@ const items = ["Skin Minecraft","Thumbnail YouTube","Feed Instagram","Motion Des
 const grp = `<span>${items.map(t => `${t}<i class="star"></i>`).join("")}</span>`;
 document.querySelector(".track").innerHTML = grp + grp;
 
+const vio = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { const pr = e.target.play(); if (pr && pr.catch) pr.catch(() => {}); } else e.target.pause();
+}), {threshold: .35});
+document.querySelectorAll(".art video").forEach(v => { if (reduce) v.controls = true; else vio.observe(v); });
+
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .12});
 document.querySelectorAll(".gal").forEach(g => g.querySelectorAll(".tile").forEach((t, i) => t.style.setProperty("--d", i * 90 + "ms")));
-document.querySelectorAll("#karya h2,.info,.tile,.about,.marquee").forEach(el => { el.classList.add("rv"); io.observe(el); });
+document.querySelectorAll("#karya h2,#testimoni h2,.info,.tile,.tcard,.tempty,.about,.marquee").forEach(el => { el.classList.add("rv"); io.observe(el); });
 
 /* Judul: huruf muncul bergantian + lensa gelembung yang meletus saat kursor pergi */
 const stage = document.querySelector(".stage"), title = stage.querySelector("h1"), lens = stage.querySelector(".lens");
